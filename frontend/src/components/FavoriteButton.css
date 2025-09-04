@@ -1,0 +1,121 @@
+.favorite-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  background: white;
+  color: #64748b;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.favorite-button:hover {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+  color: #475569;
+}
+
+.favorite-button:active {
+  transform: translateY(1px);
+}
+
+.favorite-button.favorited {
+  border-color: #fbbf24;
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.favorite-button.favorited:hover {
+  border-color: #f59e0b;
+  background: #fde68a;
+  color: #b45309;
+}
+
+.favorite-button.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.favorite-icon {
+  width: 1rem;
+  height: 1rem;
+  transition: all 0.2s ease;
+}
+
+.favorite-button.favorited .favorite-icon {
+  color: #f59e0b;
+  transform: scale(1.1);
+}
+
+/* Size variants */
+.favorite-button.small {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  gap: 0.25rem;
+}
+
+.favorite-button.small .favorite-icon {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.favorite-button.large {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  gap: 0.75rem;
+}
+
+.favorite-button.large .favorite-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .favorite-button {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.8rem;
+  }
+  
+  .favorite-text {
+    display: none;
+  }
+  
+  .favorite-button {
+    min-width: 2.5rem;
+    justify-content: center;
+  }
+}
+
+/* Animation effects */
+@keyframes favoriteAdded {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.favorite-button.favorited .favorite-icon {
+  animation: favoriteAdded 0.3s ease;
+}
+
+/* Focus styles */
+.favorite-button:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px #3b82f6, 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+.favorite-button:focus:not(:focus-visible) {
+  box-shadow: none;
+}

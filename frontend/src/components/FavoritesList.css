@@ -1,0 +1,253 @@
+.favorites-list {
+  background: white;
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.favorites-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.favorites-header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.close-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: none;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.close-button:hover {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.close-button svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.favorites-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0;
+}
+
+.favorites-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: #64748b;
+}
+
+.empty-icon {
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 1rem;
+  color: #cbd5e1;
+}
+
+.favorites-empty p {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: #475569;
+}
+
+.favorites-empty span {
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+.favorite-item {
+  display: flex;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #f1f5f9;
+  transition: background-color 0.2s ease;
+}
+
+.favorite-item:hover {
+  background: #f8fafc;
+}
+
+.favorite-item:last-child {
+  border-bottom: none;
+}
+
+.favorite-main {
+  flex: 1;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.favorite-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.favorite-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1e293b;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.favorite-date {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #3b82f6;
+}
+
+.favorite-excerpt {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: #64748b;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.favorite-added-time {
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+.remove-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  margin-left: 1rem;
+  border: none;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.remove-button:hover {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.remove-button svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .favorites-list {
+    max-height: 90vh;
+    margin: 0.5rem;
+    border-radius: 0.5rem;
+  }
+  
+  .favorites-header {
+    padding: 1rem;
+  }
+  
+  .favorites-header h3 {
+    font-size: 1.125rem;
+  }
+  
+  .favorite-item {
+    padding: 0.75rem 1rem;
+  }
+  
+  .favorite-title {
+    font-size: 0.9375rem;
+  }
+  
+  .favorite-date {
+    font-size: 0.8125rem;
+  }
+  
+  .favorite-excerpt {
+    font-size: 0.75rem;
+  }
+  
+  .remove-button {
+    width: 1.75rem;
+    height: 1.75rem;
+    margin-left: 0.5rem;
+  }
+  
+  .remove-button svg {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+}
+
+/* Scrollbar styles */
+.favorites-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.favorites-content::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+.favorites-content::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.favorites-content::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Animation effects */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.favorite-item {
+  animation: slideIn 0.2s ease;
+}

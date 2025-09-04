@@ -1,0 +1,184 @@
+.text-display {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.text-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #e9ecef;
+}
+
+.display-mode-tabs {
+  display: flex;
+  gap: 2px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 4px;
+}
+
+.tab-button {
+  background: transparent;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #6c757d;
+}
+
+.tab-button.active {
+  background: #007bff;
+  color: white;
+  box-shadow: 0 2px 4px rgba(0, 123, 255, 0.3);
+}
+
+.tab-button:hover:not(.active) {
+  background: #e9ecef;
+  color: #495057;
+}
+
+.text-tools {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.font-size-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f8f9fa;
+  border-radius: 6px;
+  padding: 4px;
+}
+
+.font-size-controls button {
+  background: transparent;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.font-size-controls button:hover {
+  background: #e9ecef;
+}
+
+.font-size-display {
+  font-size: 12px;
+  color: #6c757d;
+  min-width: 35px;
+  text-align: center;
+}
+
+.copy-button {
+  background: #28a745;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.copy-button:hover {
+  background: #218838;
+}
+
+.text-content {
+  line-height: 1.6;
+  color: #333;
+}
+
+.english-content p,
+.chinese-content p {
+  margin: 0;
+  padding: 15px 0;
+}
+
+.english-content {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.chinese-content {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+}
+
+.bilingual-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.bilingual-pair {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 15px;
+}
+
+.bilingual-pair:last-child {
+  margin-bottom: 0;
+}
+
+.english-sentence {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  margin: 0 0 10px 0;
+  padding: 10px;
+  background: #e7f3ff;
+  border-radius: 6px;
+  border-left: 4px solid #007bff;
+}
+
+.chinese-sentence {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+  margin: 0;
+  padding: 10px;
+  background: #fff3cd;
+  border-radius: 6px;
+  border-left: 4px solid #ffc107;
+}
+
+@media (max-width: 768px) {
+  .text-display {
+    padding: 15px;
+    margin: 15px 0;
+  }
+  
+  .text-controls {
+    flex-direction: column;
+    gap: 15px;
+    align-items: stretch;
+  }
+  
+  .display-mode-tabs {
+    justify-content: center;
+  }
+  
+  .text-tools {
+    justify-content: space-between;
+  }
+  
+  .bilingual-pair {
+    padding: 12px;
+  }
+  
+  .english-sentence,
+  .chinese-sentence {
+    padding: 8px;
+  }
+}

@@ -1,0 +1,23 @@
+# Backend Development Dockerfile
+FROM node:18-alpine
+
+# Install nodemon globally for development
+RUN npm install -g nodemon ts-node
+
+# Set working directory
+WORKDIR /app
+
+# Copy package files
+COPY package*.json ./
+
+# Install dependencies (including dev dependencies)
+RUN npm ci
+
+# Copy source code
+COPY . .
+
+# Expose port
+EXPOSE 3001
+
+# Start development server with hot reload
+CMD ["npm", "run", "dev"]

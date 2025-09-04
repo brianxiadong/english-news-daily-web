@@ -1,0 +1,59 @@
+{
+  "name": "english-news-daily-web",
+  "version": "1.0.0",
+  "description": "A web application for daily English news with audio playback and text display",
+  "main": "index.js",
+  "scripts": {
+    "dev": "./scripts/dev.sh",
+    "build": "./scripts/build.sh",
+    "deploy": "./scripts/deploy.sh",
+    "deploy:dev": "./scripts/deploy.sh --dev",
+    "deploy:prod": "./scripts/deploy.sh --prod",
+    "start": "docker-compose up -d",
+    "stop": "docker-compose down",
+    "restart": "docker-compose restart",
+    "logs": "docker-compose logs -f",
+    "logs:backend": "docker-compose logs -f backend",
+    "logs:frontend": "docker-compose logs -f frontend",
+    "clean": "docker-compose down --volumes --remove-orphans && docker system prune -f",
+    "health": "curl -f http://localhost:3001/api/health",
+    "install:all": "cd backend && npm install && cd ../frontend && npm install",
+    "build:all": "cd backend && npm run build && cd ../frontend && npm run build",
+    "test:all": "cd backend && npm test && cd ../frontend && npm test",
+    "lint:all": "cd backend && npm run lint && cd ../frontend && npm run lint",
+    "pm2:start": "pm2 start ecosystem.config.js --env production",
+    "pm2:stop": "pm2 stop ecosystem.config.js",
+    "pm2:restart": "pm2 restart ecosystem.config.js",
+    "pm2:logs": "pm2 logs",
+    "pm2:monit": "pm2 monit"
+  },
+  "keywords": [
+    "english",
+    "news",
+    "daily",
+    "audio",
+    "learning",
+    "react",
+    "typescript",
+    "express",
+    "docker"
+  ],
+  "author": "Brian Xia",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/brianxiadong/english-news-daily-web.git"
+  },
+  "bugs": {
+    "url": "https://github.com/brianxiadong/english-news-daily-web/issues"
+  },
+  "homepage": "https://github.com/brianxiadong/english-news-daily-web#readme",
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "devDependencies": {
+    "pm2": "^5.3.0"
+  },
+  "packageManager": "pnpm@9.14.2+sha512.6e2baf77d06b9362294152c851c4f278ede37ab1eba3a55fda317a4a17b209f4dbb973fb250a77abc463a341fcb1f17f17cfa24091c4eb319cda0d9b84278387"
+}
